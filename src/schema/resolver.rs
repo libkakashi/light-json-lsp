@@ -42,6 +42,11 @@ impl SchemaStore {
             .get_or_insert_with(|| {
                 ureq::Agent::config_builder()
                     .timeout_global(Some(std::time::Duration::from_secs(10)))
+                    .tls_config(
+                        ureq::tls::TlsConfig::builder()
+                            .provider(ureq::tls::TlsProvider::NativeTls)
+                            .build(),
+                    )
                     .build()
                     .new_agent()
             })
